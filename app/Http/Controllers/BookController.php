@@ -29,13 +29,15 @@ class BookController extends Controller
 
     public function show(string $id)
     {
-        $book = Book::find($id);
+        $book = Book::with('category')->find($id);
+        
         if (!$book) {
             return response()->json([
                 'success' => false,
                 'message' => 'Libro no encontrado'
             ], 404);
         }
+        
         return response()->json([
             'success' => true,
             'data' => $book

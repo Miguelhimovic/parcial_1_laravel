@@ -18,6 +18,8 @@ class Book extends Model
         'book_price',
         'book_stock',
         'book_status',
+        'book_barcode',
+        'category_id',
     ];
 
     protected $casts = [
@@ -25,4 +27,10 @@ class Book extends Model
         'book_stock' => 'integer',
         'book_status' => 'boolean',
     ];
+
+    // Relación N a 1: Un libro pertenece a una categoría
+    public function category()
+    {
+        return $this->belongsTo(Category::class, 'category_id', 'id_category');
+    }
 }
